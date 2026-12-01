@@ -17,7 +17,7 @@ jobs:
 
     steps:
       - name: Move release to draft
-        run: gh release edit "$TAG_NAME" --draft=true --repo "$GITHUB_REPOSITORY"
+        run: gh release edit --draft=true --repo "$GITHUB_REPOSITORY" -- "$TAG_NAME"
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG_NAME: ${{ github.event.release.tag_name }}
@@ -75,8 +75,8 @@ jobs:
 
       - name: Upload production artifacts
         run: |
-          gh release upload "$TAG_NAME" lib.zip --repo "$GITHUB_REPOSITORY"
-          gh release edit "$TAG_NAME" --draft=false --repo "$GITHUB_REPOSITORY"
+          gh release upload --repo "$GITHUB_REPOSITORY" -- "$TAG_NAME" lib.zip
+          gh release edit --draft=false --repo "$GITHUB_REPOSITORY" -- "$TAG_NAME"
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG_NAME: ${{ github.event.release.tag_name }}
